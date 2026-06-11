@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BizTech Intelligence ERP - Srimathi MOP Vaishanv College</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue-deep: #b8d9f0;--blue-dark: #8ec4e8;--blue-mid: #5aaad6;--blue-bright: #2980b9;
+    --blue-light: #1a6ea8;--blue-pale: #d6eaf8;--blue-glow: rgba(41,128,185,0.25);
+    --accent-green: #1a8a4a;--accent-yellow: #c87800;--accent-red: #c0392b;
+    --white: #ffffff;--white80: rgba(0,0,0,0.65);--white50: rgba(0,0,0,0.45);
+    --white20: rgba(41,128,185,0.25);--white10: rgba(41,128,185,0.12);
+  }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #cde8f8; font-family: 'Open Sans', sans-serif; }
+  #app { width: 100vw; height: 100vh; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  .bg-layer { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 80% 60% at 50% 40%, #d6eef9 0%, #b8d9f0 60%, #9ecce8 100%); }
+  .bg-grid { position: absolute; inset: 0; z-index: 1; opacity: 0.12; background-image: linear-gradient(rgba(41,128,185,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(41,128,185,0.5) 1px, transparent 1px); background-size: 40px 40px; }
+  .bg-world { position: absolute; inset: 0; z-index: 2; opacity: 0.09; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500"><ellipse cx="500" cy="250" rx="490" ry="240" fill="none" stroke="%232980b9" stroke-width="1.5"/><ellipse cx="500" cy="250" rx="320" ry="240" fill="none" stroke="%232980b9" stroke-width="1"/><ellipse cx="500" cy="250" rx="160" ry="240" fill="none" stroke="%232980b9" stroke-width="0.8"/><ellipse cx="500" cy="250" rx="490" ry="120" fill="none" stroke="%232980b9" stroke-width="1"/><ellipse cx="500" cy="250" rx="490" ry="50" fill="none" stroke="%232980b9" stroke-width="0.7"/><line x1="10" y1="250" x2="990" y2="250" stroke="%232980b9" stroke-width="1"/><line x1="500" y1="10" x2="500" y2="490" stroke="%232980b9" stroke-width="1"/></svg>') center/cover no-repeat; }
+  .bg-calculator { position: absolute; right: 0; bottom: 60px; z-index: 2; opacity: 0.07; width: 45%; height: 70%; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><rect x="20" y="20" width="260" height="360" rx="20" fill="%23aed6f1"/><rect x="40" y="40" width="220" height="80" rx="8" fill="%232980b9"/><text x="240" y="105" font-size="40" text-anchor="end" fill="white" font-family="monospace">1042</text><rect x="40" y="140" width="50" height="40" rx="6" fill="%235aaad6"/><rect x="105" y="140" width="50" height="40" rx="6" fill="%235aaad6"/><rect x="170" y="140" width="50" height="40" rx="6" fill="%235aaad6"/><rect x="235" y="140" width="50" height="40" rx="6" fill="%23c0392b"/><rect x="40" y="195" width="50" height="40" rx="6" fill="%235aaad6"/><rect x="105" y="195" width="50" height="40" rx="6" fill="%235aaad6"/><rect x="170" y="195" width="50" height="40" rx="6" fill="%235aaad6"/><rect x="235" y="195" width="50" height="40" rx="6" fill="%235aaad6"/><rect x="40" y="250" width="50" height="40" rx="6" fill="%235aaad6"/><rect x="105" y="250" width="50" height="40" rx="6" fill="%235aaad6"/><rect x="170" y="250" width="50" height="40" rx="6" fill="%235aaad6"/><rect x="235" y="250" width="50" height="40" rx="6" fill="%235aaad6"/><rect x="40" y="305" width="115" height="40" rx="6" fill="%235aaad6"/><rect x="170" y="305" width="50" height="40" rx="6" fill="%235aaad6"/><rect x="235" y="305" width="50" height="40" rx="6" fill="%231a8a4a"/></svg>') center/contain no-repeat; }
+  .bg-ledger { position: absolute; left: 0; bottom: 60px; z-index: 2; opacity: 0.07; width: 40%; height: 60%; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect x="10" y="10" width="380" height="280" fill="%23d6eaf8"/><line x1="10" y1="40" x2="390" y2="40" stroke="%232980b9" stroke-width="2"/><line x1="200" y1="10" x2="200" y2="290" stroke="%232980b9" stroke-width="1"/><line x1="10" y1="70" x2="390" y2="70" stroke="%235aaad6" stroke-width="0.5"/><line x1="10" y1="100" x2="390" y2="100" stroke="%235aaad6" stroke-width="0.5"/><line x1="10" y1="130" x2="390" y2="130" stroke="%235aaad6" stroke-width="0.5"/><line x1="10" y1="160" x2="390" y2="160" stroke="%235aaad6" stroke-width="0.5"/><line x1="10" y1="190" x2="390" y2="190" stroke="%235aaad6" stroke-width="0.5"/><line x1="10" y1="220" x2="390" y2="220" stroke="%235aaad6" stroke-width="0.5"/><line x1="10" y1="250" x2="390" y2="250" stroke="%235aaad6" stroke-width="0.5"/></svg>') center/contain no-repeat; }
+
+  /* HEADER */
+  #header { position: relative; z-index: 100; background: linear-gradient(90deg, rgba(174,214,241,0.97) 0%, rgba(142,196,232,0.95) 50%, rgba(174,214,241,0.97) 100%); border-bottom: 2px solid var(--blue-bright); display: flex; align-items: center; justify-content: space-between; padding: 6px 16px; min-height: 68px; box-shadow: 0 2px 20px rgba(41,128,185,0.3); }
+  .hdr-left { display: flex; align-items: center; gap: 12px; }
+  .qr-box { width: 52px; height: 52px; background: #fff; border-radius: 4px; padding: 2px; flex-shrink: 0; border: 2px solid var(--blue-bright); overflow: hidden; }
+  .company-block { line-height: 1.3; }
+  .check-name { display: flex; align-items: center; gap: 6px; }
+  .check-icon { color: #1a8a4a; font-size: 16px; font-weight: 700; }
+  .company-name { font-family: 'Rajdhani', sans-serif; font-size: 16px; font-weight: 700; color: #0b3d6e; letter-spacing: 0.5px; }
+  .main-sys { font-size: 11px; color: var(--blue-light); font-weight: 600; margin-top: 1px; }
+  .hdr-center { text-align: center; }
+  #clock-time { font-family: 'Rajdhani', sans-serif; font-size: 22px; font-weight: 700; color: #0b3060; letter-spacing: 2px; font-variant-numeric: tabular-nums; }
+  #clock-date { font-size: 11px; color: rgba(0,0,0,0.6); letter-spacing: 0.5px; }
+  .hdr-right { display: flex; align-items: center; gap: 8px; }
+  .hdr-icon-btn { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid rgba(41,128,185,0.35); background: rgba(41,128,185,0.12); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; position: relative; color: #0b3d6e; font-size: 16px; text-decoration: none; }
+  .hdr-icon-btn:hover { background: rgba(41,128,185,0.25); border-color: var(--blue-bright); transform: scale(1.1); }
+  .hdr-icon-btn.wa { background: #25d366; border-color: #a5d6a7; color: #fff; }
+  .hdr-icon-btn.gm { background: #ea4335; border-color: #ef9a9a; color: #fff; }
+  .hdr-icon-btn.pw { background: #c0392b; border-color: #ef9a9a; color: #fff; }
+  .notif-badge { position: absolute; top: 3px; right: 3px; width: 8px; height: 8px; background: var(--accent-yellow); border-radius: 50%; border: 1.5px solid #cde8f8; }
+  .hdr-icon-btn svg { width: 18px; height: 18px; }
+
+  /* NAVBAR */
+  #navbar { position: relative; z-index: 90; background: rgba(142,196,232,0.85); border-bottom: 1.5px solid rgba(41,128,185,0.45); display: flex; align-items: stretch; backdrop-filter: blur(8px); }
+  .nav-sep { width: 1px; background: rgba(41,128,185,0.3); margin: 6px 0; flex-shrink: 0; }
+  .nav-item { position: relative; flex: 1; }
+  .nav-btn { width: 100%; background: none; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 12px 6px 10px; color: #0b3d6e; transition: background 0.2s; }
+  .nav-btn:hover, .nav-btn.open { background: rgba(41,128,185,0.2); }
+  .nav-icon-svg { font-size: 28px; line-height: 1; color: #1a6ea8; }
+  .nav-label-wrap { display: flex; align-items: center; gap: 4px; font-family: 'Rajdhani', sans-serif; font-size: 12px; font-weight: 600; color: #0b3d6e; letter-spacing: 0.5px; white-space: nowrap; }
+  .nav-arrow { font-size: 9px; color: rgba(11,61,110,0.55); transition: transform 0.2s; }
+  .nav-btn.open .nav-arrow { transform: rotate(180deg); }
+  .dropdown { display: none; position: absolute; top: 100%; left: 0; min-width: 240px; z-index: 200; background: linear-gradient(180deg, #d6eaf8 0%, #c3e0f5 100%); border: 1px solid rgba(41,128,185,0.4); border-top: 2px solid var(--blue-bright); border-radius: 0 0 8px 8px; box-shadow: 0 8px 32px rgba(41,128,185,0.3); animation: dropIn 0.15s ease; }
+  @keyframes dropIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+  .nav-item .dropdown.show { display: block; }
+  .dropdown a, .dropdown .flyout-trigger { display: flex; align-items: center; gap: 8px; padding: 10px 16px; color: #0b3d6e; text-decoration: none; font-size: 13px; border-bottom: 1px solid rgba(41,128,185,0.12); transition: all 0.15s; font-family: 'Open Sans', sans-serif; cursor: pointer; background: none; border: none; width: 100%; box-sizing: border-box; text-align: left; }
+  .dropdown a:last-child, .dropdown .flyout-trigger:last-child { border-bottom: none; border-radius: 0 0 8px 8px; }
+  .dropdown a:hover, .dropdown .flyout-trigger:hover, .dropdown .flyout-item.active > .flyout-trigger { background: rgba(41,128,185,0.18); color: #052d5a; padding-left: 20px; }
+  .dropdown a::before, .dropdown .flyout-trigger::before { content: '›'; color: var(--blue-bright); font-size: 16px; font-weight: 700; flex-shrink: 0; }
+  .dropdown a.exit-btn { color: #c0392b; font-weight: 700; }
+  .dropdown a.exit-btn::before { color: #c0392b; }
+  .dropdown a.exit-btn:hover { background: rgba(192,57,43,0.1); color: #922b21; padding-left: 20px; }
+  .flyout-item { position: relative; }
+  .flyout-trigger { justify-content: space-between !important; }
+  .flyout-trigger .flyout-arrow { font-size: 11px; color: rgba(11,61,110,0.5); margin-left: auto; }
+  .flyout-panel { display: none; position: absolute; top: 0; left: 100%; min-width: 230px; z-index: 300; background: linear-gradient(180deg, #d6eaf8 0%, #c3e0f5 100%); border: 1px solid rgba(41,128,185,0.45); border-left: 2px solid var(--blue-bright); border-radius: 0 8px 8px 0; box-shadow: 8px 8px 32px rgba(41,128,185,0.28); animation: flyIn 0.15s ease; }
+  @keyframes flyIn { from { opacity:0; transform:translateX(-6px); } to { opacity:1; transform:translateX(0); } }
+  .flyout-item.active > .flyout-panel { display: block; }
+  .flyout-panel-header { font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--blue-bright); padding: 8px 14px 6px; border-bottom: 1px solid rgba(41,128,185,0.28); text-transform: uppercase; }
+  .flyout-panel a { border-bottom: 1px solid rgba(41,128,185,0.1) !important; font-size: 12px !important; padding: 9px 14px !important; }
+  .flyout-panel a:hover { padding-left: 20px !important; }
+  .flyout-sub-item { position: relative; }
+  .flyout-sub-panel { display: none; position: absolute; top: 0; left: 100%; min-width: 220px; z-index: 400; background: linear-gradient(180deg, #d6eaf8 0%, #bddcf4 100%); border: 1px solid rgba(41,128,185,0.55); border-left: 2px solid #5aaad6; border-radius: 0 8px 8px 0; box-shadow: 8px 8px 32px rgba(41,128,185,0.32); animation: flyIn 0.15s ease; }
+  .flyout-sub-item.active > .flyout-sub-panel { display: block; }
+  .flyout-sub-panel-header { font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #5aaad6; padding: 8px 14px 6px; border-bottom: 1px solid rgba(90,170,214,0.28); text-transform: uppercase; }
+  .flyout-sub-panel a { font-size: 12px !important; padding: 9px 14px !important; border-bottom: 1px solid rgba(41,128,185,0.08) !important; }
+  .flyout-sub-panel a:hover { padding-left: 20px !important; }
+  .flyout-l4-panel { background: linear-gradient(180deg, #cce5f6 0%, #b8d9f0 100%) !important; border-color: rgba(90,170,214,0.65) !important; border-left: 2px solid #8ec4e8 !important; }
+  .flyout-l4-panel .flyout-sub-panel-header { color: #2980b9 !important; border-bottom-color: rgba(41,128,185,0.28) !important; }
+
+  /* SEARCH AND MODIFY PANEL */
+  .modify-nav-item { position: relative; }
+  .modify-panel { right: 0 !important; left: auto !important; min-width: 580px !important; border-radius: 0 0 10px 10px !important; }
+  .modify-panel-header { font-family: 'Rajdhani', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: var(--accent-yellow); text-transform: uppercase; padding: 10px 18px 8px; border-bottom: 1px solid rgba(41,128,185,0.3); background: rgba(41,128,185,0.08); }
+  .modify-panel-body { display: flex; gap: 0; }
+  .modify-col { flex: 1; border-right: 1px solid rgba(41,128,185,0.18); display: flex; flex-direction: column; }
+  .modify-col:last-child { border-right: none; }
+  .modify-col-right { flex: 0 0 220px; }
+  .modify-col a { display: flex; align-items: center; gap: 7px; padding: 7px 14px; color: #0b3d6e; text-decoration: none; font-size: 12px; border-bottom: 1px solid rgba(41,128,185,0.08); transition: all 0.15s; font-family: 'Open Sans', sans-serif; cursor: pointer; }
+  .modify-col a:hover { background: rgba(41,128,185,0.16); color: #052d5a; padding-left: 18px; }
+  .modify-col a.exit-btn { color: #c0392b; font-weight: 700; }
+  .modify-col a.exit-btn:hover { background: rgba(192,57,43,0.1); color: #922b21; }
+  .modify-section-divider { height: 1px; background: rgba(41,128,185,0.3); margin: 4px 10px; }
+  .modify-spacer { flex: 1; }
+
+  /* MAIN BODY */
+  #main-body { position: relative; z-index: 5; flex: 1; display: flex; align-items: flex-end; justify-content: flex-end; padding: 16px 24px; }
+  .logo-bottom-right { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+
+  /* STATUS BAR */
+  #statusbar { position: relative; z-index: 100; background: linear-gradient(90deg, rgba(142,196,232,0.97) 0%, rgba(174,214,241,0.95) 50%, rgba(142,196,232,0.97) 100%); border-top: 2px solid var(--blue-bright); display: flex; align-items: center; justify-content: space-between; padding: 5px 16px; min-height: 36px; }
+  .sb-left { display: flex; align-items: center; gap: 10px; }
+  .india-flag { width: 40px; height: 26px; border-radius: 2px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid rgba(41,128,185,0.35); flex-shrink: 0; }
+  .flag-saffron { flex: 1; background: #FF9933; }
+  .flag-white { flex: 1; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .flag-green { flex: 1; background: #138808; }
+  .ashoka-wheel { font-size: 8px; color: #000080; font-weight: 700; }
+  .sb-gst { font-size: 11px; color: #0b3d6e; }
+  .sb-gst strong { color: #1a6a2e; }
+  .sb-center { font-family: 'Rajdhani', sans-serif; font-size: 14px; font-weight: 700; color: #0b3d6e; letter-spacing: 1px; text-align: center; }
+  .sb-right { font-size: 11px; color: #0b3d6e; text-align: right; }
+  .sb-right strong { color: var(--accent-yellow); }
+
+  /* ===================== PRODUCT LEDGER MODAL ===================== */
+  #product-ledger-overlay { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0,30,70,0.45); backdrop-filter: blur(3px); align-items: center; justify-content: center; }
+  #product-ledger-overlay.show { display: flex; }
+  #product-ledger-modal { background: #c8e6f5; border: 2px solid #5dade2; border-radius: 6px; width: 1020px; max-width: 97vw; max-height: 95vh; box-shadow: 0 10px 50px rgba(0,0,0,0.45); overflow: hidden; font-family: 'Open Sans', sans-serif; animation: modalIn 0.18s ease; display: flex; flex-direction: column; }
+  @keyframes modalIn { from { opacity:0; transform: scale(0.96) translateY(-10px); } to { opacity:1; transform: scale(1) translateY(0); } }
+  .pl-titlebar { background: linear-gradient(90deg, #85c1e9 0%, #c8e6f5 50%, #85c1e9 100%); border-bottom: 2px solid #5dade2; padding: 5px 12px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .pl-titlebar-title { font-family: 'Rajdhani', sans-serif; font-size: 15px; font-weight: 700; color: #1a3a6b; }
+  .pl-close-btn { background: #c0392b; border: none; color: #fff; width: 22px; height: 22px; border-radius: 3px; cursor: pointer; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .pl-close-btn:hover { background: #922b21; }
+  .pl-body { display: flex; flex: 1; overflow: hidden; background: #c8e6f5; }
+  .pl-main { flex: 1; padding: 10px 14px 10px; overflow-y: auto; }
+  .pl-side { flex: 0 0 160px; background: #aed6f1; border-left: 2px solid #7fb3d3; display: flex; flex-direction: column; align-items: center; padding: 14px 8px 10px; gap: 4px; overflow-y: auto; }
+  .pl-side-btn { display: flex; align-items: center; gap: 7px; width: 144px; padding: 5px 8px; border-radius: 3px; cursor: pointer; margin-bottom: 2px; background: none; border: none; }
+  .pl-side-btn:hover { background: rgba(41,128,185,0.18); }
+  .pl-side-lbl { font-size: 11.5px; font-weight: 600; color: #1a3060; text-decoration: underline; }
+  .pl-side-divider { width: 140px; height: 1px; background: #7fb3d3; margin: 5px 0; }
+  .pl-side-title { font-size: 11px; font-weight: 700; color: #c0392b; text-decoration: underline; margin-bottom: 6px; font-family: 'Rajdhani', sans-serif; }
+  .pl-form-header { text-align: center; margin-bottom: 10px; border-bottom: 1px solid #a9cce3; padding-bottom: 8px; }
+  .pl-chart-title { font-family: 'Rajdhani', sans-serif; font-size: 18px; font-weight: 700; color: #1a3a6b; }
+  .pl-date-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .pl-label { font-size: 12px; font-weight: 700; color: #154360; white-space: nowrap; }
+  .pl-input { padding: 3px 7px; border: 1.5px solid #7fb3d3; border-radius: 2px; background: #fff; font-size: 12px; color: #1a3060; }
+  .pl-select { padding: 3px 4px; border: 1.5px solid #7fb3d3; border-radius: 2px; background: #fff; font-size: 12px; color: #1a3060; }
+  .pl-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; flex-wrap: wrap; }
+  .pl-input-wide { padding: 3px 7px; border: 1.5px solid #7fb3d3; border-radius: 2px; background: #fff; font-size: 12px; color: #1a3060; flex: 1; min-width: 200px; }
+  .pl-input-sm { padding: 3px 5px; border: 1.5px solid #7fb3d3; border-radius: 2px; background: #fff; font-size: 12px; color: #1a3060; width: 60px; text-align: center; }
+  .pl-input-med { padding: 3px 5px; border: 1.5px solid #7fb3d3; border-radius: 2px; background: #fff; font-size: 12px; color: #1a3060; width: 80px; text-align: right; }
+  .pl-section-divider { border: none; border-top: 1px dashed #7fb3d3; margin: 8px 0; }
+  .pl-gst-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; flex-wrap: wrap; }
+  .pl-btn-row { display: flex; gap: 10px; justify-content: center; padding-top: 10px; border-top: 1px solid #a9cce3; margin-top: 8px; }
+  .pl-btn { padding: 5px 22px; border-radius: 3px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid #999; }
+  .pl-btn-save, .pl-btn-next { background: #d5d8dc; color: #222; }
+  .pl-btn-close { background: #e74c3c; color: #fff; border-color: #c0392b; }
+  .pl-btn:hover { filter: brightness(0.9); }
+  .pl-trade-box { border: 1px solid #7fb3d3; border-radius: 4px; padding: 6px 8px; text-align: center; background: #fff; margin-bottom: 8px; }
+  .pl-trade-title { font-size: 10px; font-weight: 700; color: #c0392b; }
+  .pl-trade-badge { background: #1a3a7b; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 2px; margin-top: 2px; display: inline-block; }
+  .pl-hsn-box { border: 1px solid #7fb3d3; border-radius: 4px; padding: 6px 8px; text-align: center; background: #fff; }
+  .pl-hsn-title { font-size: 10px; font-weight: 700; color: #1a3060; }
+  .pl-hsn-badge { background: #e8a000; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 2px; margin-top: 2px; display: inline-block; }
+
+  #save-toast { position: fixed; top: 80px; left: 50%; transform: translateX(-50%); background: #1e8e3e; color: #fff; padding: 8px 24px; border-radius: 4px; font-size: 13px; font-weight: 700; z-index: 99999; display: none; box-shadow: 0 4px 16px rgba(0,0,0,0.35); }
+  #save-toast.show { display: block; animation: fadeToast 2.5s forwards; }
+  @keyframes fadeToast { 0%{opacity:1} 70%{opacity:1} 100%{opacity:0} }
+
+  #product-list-overlay { display: none; position: fixed; inset: 0; z-index: 10000; background: rgba(0,30,70,0.48); backdrop-filter: blur(3px); align-items: center; justify-content: center; }
+  #product-list-overlay.show { display: flex; }
+  #modify-product-overlay { display: none !important; position: fixed; inset: 0; z-index: 10001; background: rgba(0,30,70,0.5); backdrop-filter: blur(3px); align-items: center; justify-content: center; }
+  #modify-product-overlay.show { display: flex !important; }
+
+  .mp-edit-input { padding: 3px 6px; border: 1.5px solid #b0cfe0; border-radius: 2px; background: #fff; font-size: 12px; color: #1a3060; font-family: 'Open Sans', sans-serif; outline: none; transition: border-color 0.15s, box-shadow 0.15s; width: 100%; }
+  .mp-edit-input:focus { border-color: #2980b9; box-shadow: 0 0 0 2px rgba(41,128,185,0.2); background: #f0f8ff; }
+  .mp-name-input { text-transform: uppercase; }
+  #mp-tbody tr { border-bottom: 1px solid #b0cfe0; }
+  #mp-tbody tr:nth-child(even) { background: rgba(174,214,241,0.3); }
+  #mp-tbody tr:nth-child(odd) { background: #fff; }
+  #mp-tbody tr:hover { background: rgba(41,128,185,0.08) !important; }
+  #mp-tbody td { padding: 4px 6px; vertical-align: middle; border-right: 1px solid #d0e8f4; }
+  .mp-save-btn { background: #27ae60; color: #fff; border: none; border-radius: 2px; padding: 2px 7px; font-size: 12px; font-weight: 700; cursor: pointer; margin-right: 3px; }
+  .mp-save-btn:hover { background: #1e8e4f; }
+  .mp-del-btn { background: #e74c3c; color: #fff; border: none; border-radius: 2px; padding: 2px 7px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .mp-del-btn:hover { background: #c0392b; }
+
+  #product-list-modal { background: #d6eaf8; border: 2px solid #5dade2; border-radius: 4px; width: 1100px; max-width: 98vw; max-height: 90vh; box-shadow: 0 10px 50px rgba(0,0,0,0.45); overflow: hidden; font-family: 'Open Sans', sans-serif; animation: modalIn 0.18s ease; display: flex; flex-direction: column; }
+  .plist-titlebar { background: linear-gradient(90deg, #2980b9 0%, #5aaad6 50%, #2980b9 100%); border-bottom: 2px solid #5dade2; padding: 5px 12px; display: flex; align-items: center; justify-content: space-between; }
+  .plist-titlebar-title { font-family: 'Rajdhani', sans-serif; font-size: 14px; font-weight: 700; color: #fff; letter-spacing: 0.5px; display: flex; align-items: center; gap: 10px; }
+  .plist-close-btn { background: #c0392b; border: none; color: #fff; width: 20px; height: 20px; border-radius: 3px; cursor: pointer; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .plist-close-btn:hover { background: #922b21; }
+  .plist-body { flex: 1; overflow: auto; padding: 0; }
+  .plist-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .plist-table thead tr { background: #2980b9; position: sticky; top: 0; z-index: 1; }
+  .plist-table thead th { color: #fff; padding: 5px 7px; text-align: left; font-weight: 700; font-size: 11px; border-right: 1px solid rgba(255,255,255,0.2); white-space: nowrap; cursor: pointer; user-select: none; }
+  .plist-table thead th:hover { background: #5aaad6; }
+  .plist-table tbody tr { border-bottom: 1px solid #b0cfe0; }
+  .plist-table tbody tr:nth-child(even) { background: rgba(174,214,241,0.35); }
+  .plist-table tbody tr:nth-child(odd) { background: #fff; }
+  .plist-table tbody tr.selected-row { background: #2980b9 !important; color: #fff !important; }
+  .plist-table tbody tr.selected-row td { color: #fff !important; }
+  .plist-table tbody tr:hover:not(.selected-row) { background: rgba(41,128,185,0.15) !important; cursor: pointer; }
+  .plist-table td { padding: 3px 7px; color: #1a3060; border-right: 1px solid #b0cfe0; white-space: nowrap; }
+  .plist-table td.num-col { text-align: right; }
+  .plist-table td.center-col { text-align: center; }
+  .plist-arrow { color: #aaa; font-size: 9px; }
+  .plist-footer { background: #2980b9; border-top: 2px solid #5dade2; padding: 5px 12px; display: flex; align-items: center; justify-content: space-between; }
+  .plist-count { color: #d6eaf8; font-size: 11px; }
+  .plist-close-footer { padding: 4px 18px; border-radius: 3px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid #c0392b; background: #e74c3c; color: #fff; }
+  .plist-close-footer:hover { background: #c0392b; }
+
+  #modal-overlay { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0,30,70,0.45); backdrop-filter: blur(3px); align-items: center; justify-content: center; }
+  #modal-overlay.show { display: flex; }
+  #master-ledger-modal { background: #d6eaf8; border: 2px solid #5dade2; border-radius: 6px; width: 1020px; max-width: 96vw; box-shadow: 0 10px 50px rgba(0,0,0,0.45); overflow: hidden; font-family: 'Open Sans', sans-serif; animation: modalIn 0.18s ease; }
+  .ml-titlebar { background: linear-gradient(90deg, #aed6f1 0%, #d6eaf8 60%, #aed6f1 100%); border-bottom: 2px solid #5dade2; padding: 5px 12px; display: flex; align-items: center; justify-content: space-between; }
+  .ml-titlebar-title { font-family: 'Rajdhani', sans-serif; font-size: 15px; font-weight: 700; color: #1a3a6b; }
+  .ml-close-btn { background: #c0392b; border: none; color: #fff; width: 22px; height: 22px; border-radius: 3px; cursor: pointer; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .ml-close-btn:hover { background: #922b21; }
+  .ml-body { display: flex; background: #d6eaf8; }
+  .ml-left { flex: 0 0 460px; padding: 16px 18px 12px; border-right: 2px solid #7fb3d3; }
+  .ml-form-row { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+  .ml-form-row label { font-size: 12px; font-weight: 700; color: #1a3060; min-width: 105px; }
+  .ml-req { color: red; }
+  .ml-input-num { width: 42px; padding: 3px 5px; border: 1.5px solid #7fb3d3; border-radius: 2px; background: #fff; font-size: 12px; color: #1a3060; text-align: center; font-weight: 700; }
+  .ml-hint { font-size: 11px; color: #c0392b; white-space: nowrap; }
+  .ml-input-code { width: 56px; padding: 3px 5px; border: 1.5px solid #7fb3d3; border-radius: 2px; background: #ebf5fb; font-size: 12px; color: #1a3060; text-align: center; font-weight: 700; }
+  .ml-input-desc { flex: 1; padding: 3px 6px; border: 1.5px solid #7fb3d3; border-radius: 2px; background: #fdfefe; font-size: 11.5px; color: #555; }
+  .ml-input-head { flex: 1; padding: 3px 6px; border: 1.5px solid #7fb3d3; border-radius: 2px; background: #fff; font-size: 12px; color: #1a3060; }
+  .ml-opening-section { margin-top: 20px; padding-top: 12px; border-top: 1px dashed #7fb3d3; }
+  .ml-opening-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .ml-opening-row label { font-size: 12px; font-weight: 700; color: #1a5a9a; white-space: nowrap; }
+  .ml-input-date { width: 90px; padding: 3px 5px; border: 1.5px solid #7fb3d3; border-radius: 2px; background: #fff; font-size: 12px; }
+  .ml-input-amount { width: 80px; padding: 3px 5px; border: 1.5px solid #7fb3d3; border-radius: 2px; background: #fff; font-size: 12px; text-align: right; }
+  .ml-btn-row { display: flex; gap: 10px; margin-top: 22px; padding-top: 12px; border-top: 1px solid #a9cce3; justify-content: center; }
+  .ml-btn { padding: 5px 22px; border-radius: 3px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid #999; }
+  .ml-btn-save, .ml-btn-next { background: #d5d8dc; color: #222; }
+  .ml-btn-close { background: #e74c3c; color: #fff; border-color: #c0392b; }
+  .ml-btn:hover { filter: brightness(0.9); }
+  .ml-chart { flex: 1; padding: 12px 14px; background: #d6eaf8; }
+  .ml-chart-head { display: flex; align-items: center; gap: 8px; justify-content: center; margin-bottom: 6px; }
+  .ml-chart-title { font-family: 'Rajdhani', sans-serif; font-size: 15px; font-weight: 700; color: #c0392b; text-align: center; font-style: italic; }
+  .ml-chart-sub { font-family: 'Rajdhani', sans-serif; font-size: 13px; color: #922b21; text-align: center; font-style: italic; }
+  .ml-chart-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  .ml-chart-table td { padding: 3.5px 5px; border-bottom: 1px solid #a9cce3; color: #1a3060; vertical-align: top; }
+  .ml-chart-table .ctn { font-weight: 700; color: #154360; width: 22px; }
+  .ml-chart-table .ctname { color: #1a5276; font-weight: 600; white-space: nowrap; width: 160px; }
+  .ml-chart-table .ctdesc { color: #555; font-size: 11px; }
+  .ml-chart-table tr:nth-child(even) { background: rgba(174,214,241,0.3); }
+  .ml-side { flex: 0 0 108px; background: #aed6f1; border-left: 2px solid #7fb3d3; display: flex; flex-direction: column; align-items: center; padding: 12px 6px; gap: 8px; }
+  .ml-side-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; width: 95px; padding: 6px 4px; border-radius: 4px; text-align: center; }
+  .ml-side-btn:hover { background: rgba(41,128,185,0.2); }
+  .ml-side-btn-icon { font-size: 22px; line-height: 1; }
+  .ml-side-btn-label { font-size: 10.5px; font-weight: 700; color: #1a3060; line-height: 1.25; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="bg-layer"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-world"></div>
+  <div class="bg-calculator"></div>
+  <div class="bg-ledger"></div>
+
+  <!-- HEADER -->
+  <div id="header">
+    <div class="hdr-left">
+      <div class="qr-box">
+        <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <rect width="48" height="48" fill="white"/>
+          <rect x="4" y="4" width="16" height="16" fill="none" stroke="#000" stroke-width="1.5"/>
+          <rect x="6" y="6" width="12" height="12" fill="#000"/>
+          <rect x="8" y="8" width="8" height="8" fill="white"/>
+          <rect x="10" y="10" width="4" height="4" fill="#000"/>
+          <rect x="28" y="4" width="16" height="16" fill="none" stroke="#000" stroke-width="1.5"/>
+          <rect x="30" y="6" width="12" height="12" fill="#000"/>
+          <rect x="32" y="8" width="8" height="8" fill="white"/>
+          <rect x="34" y="10" width="4" height="4" fill="#000"/>
+          <rect x="4" y="28" width="16" height="16" fill="none" stroke="#000" stroke-width="1.5"/>
+          <rect x="6" y="30" width="12" height="12" fill="#000"/>
+          <rect x="8" y="32" width="8" height="8" fill="white"/>
+          <rect x="10" y="34" width="4" height="4" fill="#000"/>
+          <rect x="28" y="28" width="4" height="4" fill="#000"/>
+          <rect x="34" y="28" width="4" height="4" fill="#000"/>
+          <rect x="40" y="28" width="4" height="4" fill="#000"/>
+          <rect x="28" y="34" width="4" height="4" fill="#000"/>
+          <rect x="36" y="34" width="8" height="4" fill="#000"/>
+          <rect x="28" y="40" width="8" height="4" fill="#000"/>
+          <rect x="40" y="40" width="4" height="4" fill="#000"/>
+        </svg>
+      </div>
+      <div class="company-block">
+        <div class="check-name">
+          <span class="check-icon">&#10004;</span>
+          <span class="company-name">SRIMATHI MOP VAISHANV COLLEGE &nbsp;( REG:2513721108042 )</span>
+        </div>
+        <div class="main-sys">Main System</div>
+      </div>
+    </div>
+    <div class="hdr-center">
+      <div id="clock-time">00:00:00</div>
+      <div id="clock-date">Loading...</div>
+    </div>
+    <div class="hdr-right">
+      <div class="hdr-icon-btn" title="Notifications" style="position:relative;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="notif-badge"></span>
+      </div>
+      <div class="hdr-icon-btn wa" title="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.37 5.06L2 22l5.11-1.34A9.93 9.93 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm4.93 13.93c-.2.57-1.19 1.1-1.64 1.17-.42.06-.96.09-1.54-.1-.36-.12-.82-.28-1.4-.55-2.44-1.05-4.03-3.5-4.15-3.66-.12-.16-.98-1.3-.98-2.48s.62-1.76.84-2c.22-.24.48-.3.64-.3h.46c.15 0 .35-.06.55.42.2.5.68 1.66.74 1.78.06.12.1.26.02.42-.08.16-.12.26-.24.4l-.36.42c-.12.12-.24.26-.1.5.14.24.62.99 1.33 1.6.91.8 1.68 1.05 1.92 1.17.24.12.38.1.52-.06l.7-.82c.14-.18.28-.14.48-.08l1.52.72c.22.1.36.16.42.26.06.1.06.56-.14 1.13z"/></svg>
+      </div>
+      <div class="hdr-icon-btn gm" title="Gmail">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </div>
+      <div class="hdr-icon-btn pw" title="Logout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <div id="navbar">
+    <div class="nav-item">
+      <button class="nav-btn" onclick="toggleDrop(this)">
+        <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="30" height="30"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>
+        <div class="nav-label-wrap">Data Input <span class="nav-arrow">&#9660;</span></div>
+      </button>
+      <div class="dropdown">
+        <div class="flyout-item" id="fi-accounts">
+          <div class="flyout-trigger" onclick="toggleFlyout('fi-accounts', event)">
+            <span>Accounts &amp; Financial Management</span><span class="flyout-arrow">&#9658;</span>
+          </div>
+          <div class="flyout-panel">
+            <div class="flyout-panel-header">Accounts &amp; Financial Management</div>
+            <div class="flyout-sub-item" id="fi-acct-master">
+              <div class="flyout-trigger" onclick="toggleSubFlyout('fi-acct-master', event)">
+                <span>Accounting Master</span><span class="flyout-arrow">&#9658;</span>
+              </div>
+              <div class="flyout-sub-panel">
+                <div class="flyout-sub-panel-header">Master of Financial Accounts</div>
+                <a href="#" onclick="openMasterLedgerModal(); return false;">New Master Ledgers</a>
+                <a href="#">Modify Ledgers</a>
+                <a href="#">View Ledgers</a>
+                <a href="#">View Ledger Groups</a>
+                <a href="#">Opening Pending Bills</a>
+                <a href="#">Opening Balances</a>
+                <a href="#" class="exit-btn" onclick="closeAll()">Exit</a>
+              </div>
+            </div>
+            <a href="#">Journal Voucher</a>
+            <div class="flyout-sub-item" id="fi-payment-voucher">
+              <div class="flyout-trigger" onclick="toggleSubFlyout('fi-payment-voucher', event)">
+                <span>Payment Voucher</span><span class="flyout-arrow">&#9658;</span>
+              </div>
+              <div class="flyout-sub-panel">
+                <div class="flyout-sub-panel-header">Payment Voucher</div>
+                <div class="flyout-sub-item" id="fi-pv-received">
+                  <div class="flyout-trigger" onclick="toggleL4Flyout('fi-pv-received', event)">
+                    <span>Payment Received</span><span class="flyout-arrow">&#9658;</span>
+                  </div>
+                  <div class="flyout-sub-panel flyout-l4-panel">
+                    <div class="flyout-sub-panel-header">Payment Received</div>
+                    <a href="#">Received Outward Bills</a>
+                    <a href="#">Received Directly Cheque</a>
+                    <a href="#">Received Directly Cash</a>
+                    <a href="#" class="exit-btn" onclick="closeAll()">Exit</a>
+                  </div>
+                </div>
+                <div class="flyout-sub-item" id="fi-pv-issued">
+                  <div class="flyout-trigger" onclick="toggleL4Flyout('fi-pv-issued', event)">
+                    <span>Payment Issued</span><span class="flyout-arrow">&#9658;</span>
+                  </div>
+                  <div class="flyout-sub-panel flyout-l4-panel">
+                    <div class="flyout-sub-panel-header">Payment Issued</div>
+                    <a href="#">Issued Inward Bills</a>
+                    <a href="#">Issued Directly Cheque</a>
+                    <a href="#">Issued Directly Cash</a>
+                    <a href="#" class="exit-btn" onclick="closeAll()">Exit</a>
+                  </div>
+                </div>
+                <a href="#">Return Cheque Entry</a>
+                <a href="#" class="exit-btn" onclick="closeAll()">Exit</a>
+              </div>
+            </div>
+            <a href="#">Taxable Fixed Assets</a>
+            <a href="#">Bank Reconciliation</a>
+            <a href="#" class="exit-btn" onclick="closeAll()">Exit</a>
+          </div>
+        </div>
+        <div class="flyout-item" id="fi-ops">
+          <div class="flyout-trigger" onclick="toggleFlyout('fi-ops', event)">
+            <span>Operations &amp; Inventory Management</span><span class="flyout-arrow">&#9658;</span>
+          </div>
+          <div class="flyout-panel">
+            <div class="flyout-panel-header">Operations &amp; Inventory System</div>
+            <div class="flyout-sub-item" id="fi-product-master">
+              <div class="flyout-trigger" onclick="toggleSubFlyout('fi-product-master', event)">
+                <span>Product Master Setup</span><span class="flyout-arrow">&#9658;</span>
+              </div>
+              <div class="flyout-sub-panel">
+                <div class="flyout-sub-panel-header">Product Master Setup</div>
+                <a href="#" onclick="openProductLedgerModal(); return false;">New Product Ledger</a>
+                <a href="#">Modify Product Ledger</a>
+                <a href="#">Product Group List</a>
+                <a href="#">Product Price Labeling</a>
+                <a href="#">Product Error - Duplicate</a>
+                <a href="#">Tax Rate Modify</a>
+                <a href="#" class="exit-btn" onclick="closeAll()">Exit</a>
+              </div>
+            </div>
+            <a href="#">Product Planning &amp; Control</a>
+            <a href="#">Outward Invoice (Sales)</a>
+            <a href="#">Reference Master</a>
+            <a href="#" class="exit-btn" onclick="closeAll()">Exit</a>
+          </div>
+        </div>
+        <div class="flyout-item" id="fi-service">
+          <div class="flyout-trigger" onclick="toggleFlyout('fi-service', event)">
+            <span>Service Industry Management</span><span class="flyout-arrow">&#9658;</span>
+          </div>
+          <div class="flyout-panel">
+            <div class="flyout-panel-header">Service Industry</div>
+            <a href="#">Service Master</a><a href="#">Service Order</a><a href="#">Service Invoice</a><a href="#">Service Receipt</a>
+            <a href="#" class="exit-btn" onclick="closeAll()">Exit</a>
+          </div>
+        </div>
+        <div class="flyout-item" id="fi-hr">
+          <div class="flyout-trigger" onclick="toggleFlyout('fi-hr', event)">
+            <span>Human Resource Management</span><span class="flyout-arrow">&#9658;</span>
+          </div>
+          <div class="flyout-panel">
+            <div class="flyout-panel-header">Human Resource</div>
+            <a href="#">Employee Master</a><a href="#">Attendance Entry</a><a href="#">Leave Management</a><a href="#">Payroll Processing</a>
+            <a href="#" class="exit-btn" onclick="closeAll()">Exit</a>
+          </div>
+        </div>
+        <a href="#" class="exit-btn" onclick="closeAll()">Exit</a>
+      </div>
+    </div>
+    <div class="nav-sep"></div>
+    <div class="nav-item">
+      <button class="nav-btn" onclick="toggleDrop(this)">
+        <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="30" height="30"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <div class="nav-label-wrap">Global Trade <span class="nav-arrow">&#9660;</span></div>
+      </button>
+      <div class="dropdown">
+        <a href="#">Market Buyer Research</a><a href="#">Order Processing</a><a href="#">Cost Process</a><a href="#">Payment Process</a>
+        <a href="#">Pre-Shipment Process</a><a href="#">Clearing &amp; Forwarding Process</a><a href="#">Post Shipment Process</a>
+        <a href="#" class="exit-btn" onclick="closeAll()">Exit</a>
+      </div>
+    </div>
+    <div class="nav-sep"></div>
+    <div class="nav-item">
+      <button class="nav-btn" onclick="toggleDrop(this)">
+        <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="30" height="30"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <div class="nav-label-wrap">Reports <span class="nav-arrow">&#9660;</span></div>
+      </button>
+      <div class="dropdown">
+        <a href="#">Daily Accounts Books</a><a href="#">Ledgers Account Books</a><a href="#">Sales Tax Reports</a>
+        <a href="#">Management Information</a><a href="#">Financial Model Information</a>
+        <a href="#" class="exit-btn" onclick="closeAll()">Exit</a>
+      </div>
+    </div>
+    <div class="nav-sep"></div>
+    <div class="nav-item">
+      <button class="nav-btn" onclick="toggleDrop(this)">
+        <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="30" height="30"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <div class="nav-label-wrap">Progress <span class="nav-arrow">&#9660;</span></div>
+      </button>
+      <div class="dropdown">
+        <a href="#">Files Backup</a><a href="#">Files Restore</a><a href="#">Financial Account</a>
+        <a href="#">Annual Posting</a><a href="#">MS Excel Calculator</a>
+        <a href="#" class="exit-btn" onclick="closeAll()">Exit</a>
+      </div>
+    </div>
+    <div class="nav-sep"></div>
+    <div class="nav-item">
+      <button class="nav-btn" onclick="toggleDrop(this)">
+        <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="30" height="30"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <div class="nav-label-wrap">Settings <span class="nav-arrow">&#9660;</span></div>
+      </button>
+      <div class="dropdown">
+        <a href="#">Files</a><a href="#">Data Utilities</a><a href="#">Company Login</a><a href="#">Create Company</a>
+        <a href="#">Business Setup-1</a><a href="#">Business Setup-2</a><a href="#">Modify Authorization</a>
+        <a href="#">Modify Password</a><a href="#">Help</a>
+        <a href="#" class="exit-btn" onclick="closeAll()">Exit</a>
+      </div>
+    </div>
+    <div class="nav-sep"></div>
+    <div class="nav-item modify-nav-item">
+      <button class="nav-btn" onclick="toggleDrop(this)">
+        <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="30" height="30"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        <div class="nav-label-wrap">Modify <span class="nav-arrow">&#9660;</span></div>
+      </button>
+      <div class="dropdown modify-panel">
+        <div class="modify-panel-header">Search and Modify</div>
+        <div class="modify-panel-body">
+          <div class="modify-col">
+            <a href="#">&#128269; Data</a><a href="#">&#128269; Search Ledger</a><a href="#">&#10133; Account</a><a href="#">&#128221; Narration</a>
+            <a href="#">&#128196; Billing No.</a><a href="#">&#128279; Reference No.</a><a href="#">&#128197; All Transaction</a>
+            <a href="#">&#8987; Records Checking</a><a href="#">&#128197; Date Modify</a><a href="#">&#8987; Pending Bills</a>
+            <a href="#">&#127970; Inventory (Purchase Sales)</a><a href="#">&#129534; Receipts &amp; Payments Voucher</a>
+            <a href="#">&#128100; Salary Voucher</a><a href="#">&#128176; Creditors Balance</a>
+          </div>
+          <div class="modify-col modify-col-right">
+            <a href="#">&#128197; Date Wise List</a><a href="#">&#128260; Duplicate Entry Account</a>
+            <div class="modify-section-divider"></div>
+            <a href="#">&#128181; Cash Balance - Checking</a><a href="#">&#127978; Bank Balance - Checking</a><a href="#">&#128101; Group Ledgers Change</a>
+            <div class="modify-spacer"></div>
+            <a href="#" class="exit-btn" onclick="closeAll()">Exit</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN BODY -->
+  <div id="main-body">
+    <div class="logo-bottom-right">
+      <div style="color:#1a6ea8;font-family:'Rajdhani',sans-serif;font-size:28px;font-weight:700;letter-spacing:2px;text-shadow:0 0 20px rgba(41,128,185,0.35);">B-ACCURACY</div>
+      <div style="color:rgba(11,61,110,0.45);font-size:10px;letter-spacing:1px;">BIZTECH INTELLIGENCE ERP</div>
+    </div>
+  </div>
+
+  <!-- STATUS BAR -->
+  <div id="statusbar">
+    <div class="sb-left">
+      <div class="india-flag">
+        <div class="flag-saffron"></div>
+        <div class="flag-white"><span class="ashoka-wheel">&#9784;</span></div>
+        <div class="flag-green"></div>
+      </div>
+      <div class="sb-gst">GST Type :- <strong>Gst Registered Dealer</strong></div>
+    </div>
+    <div class="sb-center">BizTech Intelligence Management ERP System</div>
+    <div class="sb-right">(Product Type : <strong>Premier Plus</strong>)</div>
+  </div>
+</div>
+
+<!-- MASTER LEDGER MODAL -->
+<div id="modal-overlay">
+  <div id="master-ledger-modal">
+    <div class="ml-titlebar">
+      <div class="ml-titlebar-title">&#128203; New Master Ledger &mdash; Accounting Master</div>
+      <button class="ml-close-btn" onclick="closeMasterLedgerModal()">&#x2715;</button>
+    </div>
+    <div class="ml-body">
+      <div class="ml-left">
+        <div class="ml-form-row"><label>Ledger No. <span class="ml-req">*</span></label><input type="text" class="ml-input-num" value="1"><span class="ml-hint">Auto / Manual</span></div>
+        <div class="ml-form-row"><label>Ledger Code <span class="ml-req">*</span></label><input type="text" class="ml-input-code" value=""><input type="text" class="ml-input-desc" placeholder="Short Description"></div>
+        <div class="ml-form-row"><label>Ledger Name <span class="ml-req">*</span></label><input type="text" class="ml-input-head" placeholder="Full Ledger Name"></div>
+        <div class="ml-form-row"><label>Under Group <span class="ml-req">*</span></label>
+          <select class="ml-input-head" style="flex:1"><option>Capital Account</option><option>Current Assets</option><option>Current Liabilities</option><option>Fixed Assets</option><option>Sales Account</option><option>Purchase Account</option><option>Expenses (Direct)</option><option>Expenses (Indirect)</option></select>
+        </div>
+        <div class="ml-opening-section">
+          <div class="ml-opening-row"><label>Opening Date :</label><input type="text" class="ml-input-date" placeholder="DD/MM/YYYY"></div>
+          <div class="ml-opening-row"><label>Opening Balance :</label><input type="text" class="ml-input-amount" placeholder="0.00"><select style="padding:3px 4px;border:1.5px solid #7fb3d3;border-radius:2px;background:#fff;font-size:12px;"><option>Dr</option><option>Cr</option></select></div>
+        </div>
+        <div class="ml-btn-row">
+          <button class="ml-btn ml-btn-save">Save</button>
+          <button class="ml-btn ml-btn-next">Next</button>
+          <button class="ml-btn ml-btn-close" onclick="closeMasterLedgerModal()">Close</button>
+        </div>
+      </div>
+      <div class="ml-chart">
+        <div class="ml-chart-head"><div><div class="ml-chart-title">&mdash; Chart of Accounts &mdash;</div><div class="ml-chart-sub">Standard Accounting Groups</div></div></div>
+        <table class="ml-chart-table">
+          <tr><td class="ctn">1</td><td class="ctname">Capital Account</td><td class="ctdesc">Owner's equity, capital invested</td></tr>
+          <tr><td class="ctn">2</td><td class="ctname">Loans (Liability)</td><td class="ctdesc">Long/short term borrowings</td></tr>
+          <tr><td class="ctn">3</td><td class="ctname">Current Liabilities</td><td class="ctdesc">Creditors, outstanding expenses</td></tr>
+          <tr><td class="ctn">4</td><td class="ctname">Fixed Assets</td><td class="ctdesc">Land, building, machinery</td></tr>
+          <tr><td class="ctn">5</td><td class="ctname">Current Assets</td><td class="ctdesc">Debtors, cash, bank, stock</td></tr>
+          <tr><td class="ctn">6</td><td class="ctname">Sales Account</td><td class="ctdesc">Revenue from sales</td></tr>
+          <tr><td class="ctn">7</td><td class="ctname">Purchase Account</td><td class="ctdesc">Goods purchased for resale</td></tr>
+          <tr><td class="ctn">8</td><td class="ctname">Expenses (Direct)</td><td class="ctdesc">Manufacturing/direct costs</td></tr>
+          <tr><td class="ctn">9</td><td class="ctname">Expenses (Indirect)</td><td class="ctdesc">Admin, selling expenses</td></tr>
+          <tr><td class="ctn">10</td><td class="ctname">Income (Other)</td><td class="ctdesc">Interest, commission received</td></tr>
+        </table>
+      </div>
+      <div class="ml-side">
+        <div class="ml-side-btn"><span class="ml-side-btn-icon">&#128214;</span><span class="ml-side-btn-label">Opening Balances</span></div>
+        <div class="ml-side-btn"><span class="ml-side-btn-icon">&#128203;</span><span class="ml-side-btn-label">View Ledger List</span></div>
+        <div class="ml-side-btn"><span class="ml-side-btn-icon">&#9999;&#65039;</span><span class="ml-side-btn-label">Modify Ledger</span></div>
+        <div class="ml-side-btn"><span class="ml-side-btn-icon">&#128279;</span><span class="ml-side-btn-label">Pending Bills</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT LEDGER MODAL -->
+<div id="product-ledger-overlay">
+  <div id="product-ledger-modal">
+    <div class="pl-titlebar">
+      <div class="pl-titlebar-title">&#128722; Product Master &mdash; Master Chart of Product Management</div>
+      <button class="pl-close-btn" onclick="closeProductLedgerModal()">&#x2715;</button>
+    </div>
+    <div class="pl-body">
+      <div class="pl-main">
+        <div class="pl-form-header"><div class="pl-chart-title">&mdash; Master Chart of Product Management &mdash;</div></div>
+        <div class="pl-date-row"><span class="pl-label">Date</span><input type="text" class="pl-input" id="pl-date" style="width:90px;" value=""></div>
+        <hr class="pl-section-divider">
+        <div class="pl-row">
+          <span class="pl-label" style="min-width:100px;">Product Name</span>
+          <input type="text" class="pl-input-wide" id="pl-name" placeholder="Enter Product Name">
+          <span class="pl-label">Select Unit</span>
+          <select class="pl-select" id="pl-unit" style="width:68px;"><option>NOS</option><option>KG</option><option>GM</option><option>LT</option><option>ML</option><option>MTR</option><option>CM</option><option>FT</option><option>MT</option><option>PCS</option></select>
+          <span class="pl-label">Per Unit Size</span>
+          <input type="number" class="pl-input-sm" id="pl-unit-size" value="0">
+          <span class="pl-label">Package Unit (UQC)</span>
+          <select class="pl-select" id="pl-pkg-unit" style="width:58px;"><option>PCS</option><option>BOX</option><option>BAG</option><option>PKT</option><option>CTN</option><option>ROL</option><option>BTL</option><option>ROD</option><option>TAB</option></select>
+        </div>
+        <div class="pl-row">
+          <span class="pl-label" style="min-width:100px;">Product Details</span>
+          <input type="text" class="pl-input-wide" id="pl-details" placeholder="Additional Description">
+          <span class="pl-label">HSN Code</span>
+          <input type="text" class="pl-input-sm" id="pl-hsn-num" value="0" style="width:40px;">
+          <input type="text" class="pl-input" id="pl-hsn-code" placeholder="HSN Code" style="width:90px;">
+        </div>
+        <hr class="pl-section-divider">
+        <div class="pl-gst-row">
+          <span class="pl-label">GST Y/N</span>
+          <select class="pl-select" id="pl-gst-yn" style="width:44px;"><option value="N">N</option><option value="Y">Y</option></select>
+          <span style="margin-left:12px;" class="pl-label">Tax %</span>
+          <select class="pl-select" id="pl-tax" style="width:58px;"><option value="0">0.000</option><option value="5">5.000</option><option value="12">12.000</option><option value="18">18.000</option><option value="28">28.000</option></select>
+          <span style="margin-left:12px;" class="pl-label">Purchase Cost</span>
+          <input type="number" class="pl-input-med" id="pl-purchase" value="0.00" step="0.01" oninput="calcSalePrice()">
+          <button style="padding:3px 8px;background:#2980b9;color:#fff;border:none;border-radius:2px;font-size:11px;cursor:pointer;margin-left:8px;" onclick="calcSalePrice()">Click for Sale Price</button>
+          <span class="pl-label" style="margin-left:8px;">Gross Profit %</span>
+          <input type="number" class="pl-input-sm" id="pl-gp" value="0.00" step="0.01" oninput="calcSalePrice()" style="width:54px;">
+          <span class="pl-label" style="margin-left:8px;">Sale Price .</span>
+          <input type="number" class="pl-input-med" id="pl-sale" value="0.00" step="0.01">
+          <span class="pl-label" style="margin-left:8px;">Country / Category</span>
+          <input type="text" class="pl-input" id="pl-country" placeholder="Category" style="width:100px;">
+        </div>
+        <div class="pl-gst-row">
+          <span class="pl-label" style="min-width:40px;">M.R.P</span>
+          <input type="number" class="pl-input-med" id="pl-mrp" value="0.00" step="0.01">
+          <span class="pl-label" style="margin-left:14px;">Exp. Date</span>
+          <input type="text" class="pl-input" id="pl-expdate" placeholder="DD/MM/YYYY" style="width:90px;" value="/ /">
+          <span class="pl-label" style="margin-left:14px;">Ref/Batch/Serial No.</span>
+          <input type="text" class="pl-input" id="pl-batch" placeholder="" style="width:140px;">
+        </div>
+        <div class="pl-gst-row">
+          <span class="pl-label">Opening Stock Qty</span>
+          <input type="number" class="pl-input-sm" id="pl-stock-qty1" value="0">
+          <input type="number" class="pl-input-sm" id="pl-stock-qty2" value="0">
+          <span class="pl-label" style="margin-left:14px;">Accept Data Y/N</span>
+          <input type="text" class="pl-input" id="pl-accept" value="" style="width:28px;">
+          <span class="pl-label" style="margin-left:14px;">Stock as on Date</span>
+          <input type="text" class="pl-input" id="pl-stock-date" placeholder="DD/MM/YYYY" style="width:90px;">
+        </div>
+        <div class="pl-gst-row">
+          <span class="pl-label">Re-Order Level</span>
+          <input type="number" class="pl-input-sm" id="pl-reorder" value="0">
+          <span class="pl-label" style="margin-left:24px;">Next Product Y/N</span>
+          <input type="text" class="pl-input" id="pl-next" value="Y" style="width:28px;">
+        </div>
+        <div class="pl-btn-row">
+          <button class="pl-btn pl-btn-save" onclick="saveProduct()">Save</button>
+          <button class="pl-btn pl-btn-next" onclick="saveProductAndNext()">Next</button>
+          <button class="pl-btn pl-btn-close" onclick="closeProductLedgerModal()">Close</button>
+        </div>
+      </div>
+      <div class="pl-side">
+        <div class="pl-side-title">QUICK ACCESS</div>
+        <button class="pl-side-btn" onclick="openStockView()"><span>&#128065;</span><span class="pl-side-lbl">Opening Stock View</span></button>
+        <button class="pl-side-btn" onclick="openModifyProductModal()"><span>&#9999;&#65039;</span><span class="pl-side-lbl">Modify Product</span></button>
+        <button class="pl-side-btn" onclick="openProductListModal()"><span>&#128203;</span><span class="pl-side-lbl">List Products</span></button>
+        <div class="pl-side-divider"></div>
+        <button class="pl-side-btn" onclick="alert('Reference Master')"><span>&#128279;</span><span class="pl-side-lbl">Reference Master</span></button>
+        <button class="pl-side-btn" onclick="alert('Modify Reference Master')"><span>&#128295;</span><span class="pl-side-lbl">Modify Reference Master</span></button>
+        <div class="pl-side-divider"></div>
+        <div class="pl-trade-box"><div class="pl-trade-title">India<br>Trade Portal</div><div class="pl-trade-badge">FIEO</div></div>
+        <div class="pl-hsn-box" style="margin-top:4px;"><div class="pl-hsn-title">Search<br>HSN / GST %</div><div class="pl-hsn-badge">NATION<br>TAX MARKET</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT LIST MODAL -->
+<div id="product-list-overlay">
+  <div id="product-list-modal">
+    <div class="plist-titlebar">
+      <div class="plist-titlebar-title">
+        <span>&#128203;</span><span>Product Master &mdash; List Products</span>
+        <span id="plist-count-badge" style="background:#1a6ea8;color:#fff;font-size:10px;padding:2px 8px;border-radius:10px;margin-left:8px;"></span>
+      </div>
+      <button class="plist-close-btn" onclick="closeProductListModal()">&#x2715;</button>
+    </div>
+    <div class="plist-body">
+      <table class="plist-table" id="plist-table">
+        <thead><tr>
+          <th onclick="sortList('name')">Product Name <span class="plist-arrow">&#9650;&#9660;</span></th>
+          <th onclick="sortList('unit')">Unit <span class="plist-arrow">&#9650;&#9660;</span></th>
+          <th onclick="sortList('unitSize')">Size <span class="plist-arrow">&#9650;&#9660;</span></th>
+          <th>Per Unit No.</th>
+          <th onclick="sortList('sale')">Sale Price <span class="plist-arrow">&#9650;&#9660;</span></th>
+          <th onclick="sortList('pkgUnit')">Type <span class="plist-arrow">&#9650;&#9660;</span></th>
+          <th onclick="sortList('tax')">Tax <span class="plist-arrow">&#9650;&#9660;</span></th>
+          <th>Stk</th><th>Pc</th><th>Code</th><th>Batch No.</th>
+        </tr></thead>
+        <tbody id="plist-tbody"></tbody>
+      </table>
+    </div>
+    <div class="plist-footer">
+      <div class="plist-count" id="plist-footer-count">0 Products</div>
+      <button class="plist-close-footer" onclick="closeProductListModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODIFY PRODUCT MODAL -->
+<div id="modify-product-overlay">
+  <div id="modify-product-modal" style="background:#d6eaf8;border:2px solid #5dade2;border-radius:6px;width:860px;max-width:97vw;max-height:90vh;box-shadow:0 10px 50px rgba(0,0,0,0.45);overflow:hidden;font-family:'Open Sans',sans-serif;display:flex;flex-direction:column;animation:modalIn 0.18s ease;">
+    <div style="background:linear-gradient(90deg,#2980b9 0%,#5aaad6 50%,#2980b9 100%);border-bottom:2px solid #5dade2;padding:7px 14px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+      <div style="font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;color:#fff;display:flex;align-items:center;gap:10px;">
+        <span>&#9999;&#65039;</span><span>Modify Product &mdash; Edit Product Name &amp; Prices</span>
+        <span id="mp-result-count" style="background:#1a6ea8;color:#d6eaf8;font-size:10px;padding:2px 8px;border-radius:10px;"></span>
+      </div>
+      <button onclick="closeModifyProductModal()" style="background:#c0392b;border:none;color:#fff;width:22px;height:22px;border-radius:3px;cursor:pointer;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;">&#x2715;</button>
+    </div>
+    <div style="background:#aed6f1;border-bottom:1px solid #7fb3d3;padding:8px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0;">
+      <span style="font-size:12px;font-weight:700;color:#1a3060;">&#128269; Search Product:</span>
+      <input type="text" id="mp-search" placeholder="Type product name to filter..." autocomplete="off" oninput="renderModifyList(this.value)" style="flex:1;padding:5px 10px;border:1.5px solid #7fb3d3;border-radius:3px;background:#fff;font-size:13px;color:#1a3060;outline:none;max-width:340px;">
+      <span style="font-size:11px;color:#555;">Press <kbd style="background:#dde;border:1px solid #aaa;border-radius:2px;padding:1px 4px;font-size:10px;">Enter</kbd> after editing to save</span>
+    </div>
+    <div style="background:#2980b9;padding:0;flex-shrink:0;">
+      <table style="width:100%;border-collapse:collapse;font-size:11px;">
+        <colgroup><col style="width:40px"><col style="width:auto"><col style="width:100px"><col style="width:95px"><col style="width:72px"></colgroup>
+        <thead><tr>
+          <th style="color:#fff;padding:5px 7px;font-weight:700;border-right:1px solid rgba(255,255,255,0.2);">#</th>
+          <th style="color:#fff;padding:5px 7px;font-weight:700;border-right:1px solid rgba(255,255,255,0.2);">Product Name</th>
+          <th style="color:#fff;padding:5px 7px;text-align:right;font-weight:700;border-right:1px solid rgba(255,255,255,0.2);">Purchase Cost</th>
+          <th style="color:#fff;padding:5px 7px;text-align:right;font-weight:700;border-right:1px solid rgba(255,255,255,0.2);">Sale Price</th>
+          <th style="color:#fff;padding:5px 7px;text-align:center;font-weight:700;">Actions</th>
+        </tr></thead>
+      </table>
+    </div>
+    <div style="flex:1;overflow-y:auto;background:#d6eaf8;">
+      <table style="width:100%;border-collapse:collapse;font-size:12px;">
+        <colgroup><col style="width:40px"><col style="width:auto"><col style="width:100px"><col style="width:95px"><col style="width:72px"></colgroup>
+        <tbody id="mp-tbody"></tbody>
+      </table>
+    </div>
+    <div style="background:#aed6f1;border-top:1px solid #7fb3d3;padding:6px 14px;display:flex;align-items:center;justify-content:flex-end;flex-shrink:0;">
+      <button onclick="closeModifyProductModal()" style="padding:4px 18px;border-radius:3px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid #c0392b;background:#e74c3c;color:#fff;">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="save-toast">&#10004; Product Saved Successfully!</div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const s = String(now.getSeconds()).padStart(2,'0');
+  document.getElementById('clock-time').textContent = h+':'+m+':'+s;
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('clock-date').textContent = days[now.getDay()]+', '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();
+}
+updateClock(); setInterval(updateClock, 1000);
+
+(function() {
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2,'0');
+  const mm = String(now.getMonth()+1).padStart(2,'0');
+  const yyyy = now.getFullYear();
+  const d = document.getElementById('pl-date');
+  if(d) d.value = dd+'/'+mm+'/'+yyyy;
+})();
+
+function toggleDrop(btn) {
+  const dd = btn.nextElementSibling;
+  const isOpen = dd.classList.contains('show');
+  closeAll();
+  if(!isOpen) { dd.classList.add('show'); btn.classList.add('open'); }
+}
+function toggleFlyout(id, e) {
+  e.stopPropagation();
+  const item = document.getElementById(id);
+  const wasActive = item.classList.contains('active');
+  document.querySelectorAll('.flyout-item.active').forEach(el => { if(el!==item) el.classList.remove('active'); });
+  document.querySelectorAll('.flyout-sub-item.active').forEach(el => el.classList.remove('active'));
+  item.classList.toggle('active', !wasActive);
+}
+function toggleSubFlyout(id, e) {
+  e.stopPropagation();
+  const item = document.getElementById(id);
+  const wasActive = item.classList.contains('active');
+  document.querySelectorAll('.flyout-sub-item.active').forEach(el => { if(el!==item) el.classList.remove('active'); });
+  item.classList.toggle('active', !wasActive);
+}
+function toggleL4Flyout(id, e) {
+  e.stopPropagation();
+  const item = document.getElementById(id);
+  item.parentElement.querySelectorAll('.flyout-sub-item').forEach(s => { if(s!==item) s.classList.remove('active'); });
+  item.classList.toggle('active');
+}
+function closeAll() {
+  document.querySelectorAll('.dropdown.show').forEach(d => d.classList.remove('show'));
+  document.querySelectorAll('.nav-btn.open').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.flyout-item.active').forEach(i => i.classList.remove('active'));
+  document.querySelectorAll('.flyout-sub-item.active').forEach(i => i.classList.remove('active'));
+}
+document.addEventListener('click', function(e) { if(!e.target.closest('#navbar')) closeAll(); });
+
+function openMasterLedgerModal() { closeAll(); document.getElementById('modal-overlay').classList.add('show'); }
+function closeMasterLedgerModal() { document.getElementById('modal-overlay').classList.remove('show'); }
+function openProductLedgerModal() { closeAll(); document.getElementById('product-ledger-overlay').classList.add('show'); }
+function closeProductLedgerModal() { document.getElementById('product-ledger-overlay').classList.remove('show'); }
+function openProductListModal() { renderProductList(); document.getElementById('product-list-overlay').classList.add('show'); }
+function closeProductListModal() { document.getElementById('product-list-overlay').classList.remove('show'); }
+function openModifyProductModal() { renderModifyList(''); document.getElementById('modify-product-overlay').classList.add('show'); }
+function closeModifyProductModal() { document.getElementById('modify-product-overlay').classList.remove('show'); }
+function openStockView() { alert('Opening Stock View'); }
+
+let products = JSON.parse(localStorage.getItem('erp_products') || '[]');
+let sortCol = 'name', sortDir = 1;
+
+function calcSalePrice() {
+  const cost = parseFloat(document.getElementById('pl-purchase').value)||0;
+  const gp = parseFloat(document.getElementById('pl-gp').value)||0;
+  const sale = cost + (cost * gp / 100);
+  document.getElementById('pl-sale').value = sale.toFixed(2);
+  document.getElementById('pl-mrp').value = (sale * 1.05).toFixed(2);
+}
+
+function getFormData() {
+  return {
+    name: document.getElementById('pl-name').value.trim().toUpperCase(),
+    unit: document.getElementById('pl-unit').value,
+    unitSize: document.getElementById('pl-unit-size').value,
+    pkgUnit: document.getElementById('pl-pkg-unit').value,
+    details: document.getElementById('pl-details').value.trim(),
+    hsnCode: document.getElementById('pl-hsn-code').value.trim(),
+    gstYN: document.getElementById('pl-gst-yn').value,
+    tax: document.getElementById('pl-tax').value,
+    purchase: parseFloat(document.getElementById('pl-purchase').value)||0,
+    sale: parseFloat(document.getElementById('pl-sale').value)||0,
+    mrp: parseFloat(document.getElementById('pl-mrp').value)||0,
+    batch: document.getElementById('pl-batch').value.trim(),
+    stockQty: document.getElementById('pl-stock-qty1').value,
+    id: Date.now()
+  };
+}
+
+function clearForm() {
+  ['pl-name','pl-details','pl-hsn-code','pl-batch'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+  ['pl-unit-size','pl-stock-qty1','pl-stock-qty2','pl-reorder'].forEach(id => { const el=document.getElementById(id); if(el) el.value='0'; });
+  ['pl-purchase','pl-sale','pl-mrp','pl-gp'].forEach(id => { const el=document.getElementById(id); if(el) el.value='0.00'; });
+  document.getElementById('pl-next').value='Y';
+  document.getElementById('pl-accept').value='';
+}
+
+function saveProduct() {
+  const data = getFormData();
+  if(!data.name) { alert('Please enter a Product Name'); return; }
+  products.push(data);
+  localStorage.setItem('erp_products', JSON.stringify(products));
+  showToast();
+}
+
+function saveProductAndNext() {
+  const data = getFormData();
+  if(!data.name) { alert('Please enter a Product Name'); return; }
+  products.push(data);
+  localStorage.setItem('erp_products', JSON.stringify(products));
+  showToast();
+  clearForm();
+  document.getElementById('pl-name').focus();
+}
+
+function showToast() {
+  const t = document.getElementById('save-toast');
+  t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function sortList(col) {
+  if(sortCol===col) sortDir*=-1; else { sortCol=col; sortDir=1; }
+  renderProductList();
+}
+
+function renderProductList() {
+  const sorted = [...products].sort((a,b) => {
+    const va=a[sortCol]||'', vb=b[sortCol]||'';
+    if(typeof va==='number') return (va-vb)*sortDir;
+    return String(va).localeCompare(String(vb))*sortDir;
+  });
+  document.getElementById('plist-tbody').innerHTML = sorted.map(p => `
+    <tr onclick="this.classList.toggle('selected-row')">
+      <td>${p.name||''}</td><td class="center-col">${p.unit||''}</td>
+      <td class="num-col">${p.unitSize||0}</td><td class="num-col">${p.unitSize||0}</td>
+      <td class="num-col">${(p.sale||0).toFixed(2)}</td><td class="center-col">${p.pkgUnit||''}</td>
+      <td class="center-col">${p.tax||0}%</td><td class="num-col">${p.stockQty||0}</td>
+      <td class="num-col">${p.unitSize||0}</td><td>${p.hsnCode||''}</td><td>${p.batch||''}</td>
+    </tr>`).join('');
+  const cnt = sorted.length;
+  document.getElementById('plist-count-badge').textContent = cnt + ' items';
+  document.getElementById('plist-footer-count').textContent = cnt + ' Product' + (cnt!==1?'s':'');
+}
+
+function renderModifyList(filter) {
+  const q = (filter||'').toLowerCase();
+  const filtered = products.filter(p => !q || (p.name||'').toLowerCase().includes(q));
+  document.getElementById('mp-result-count').textContent = filtered.length + ' items';
+  document.getElementById('mp-tbody').innerHTML = filtered.map((p,i) => {
+    const idx = products.indexOf(p);
+    return `<tr id="mp-row-${idx}">
+      <td style="text-align:center;color:#555;font-size:11px;">${i+1}</td>
+      <td><input class="mp-edit-input mp-name-input" value="${p.name||''}" data-idx="${idx}" data-field="name" onkeydown="if(event.key==='Enter'){mpSave(${idx});event.preventDefault();}"></td>
+      <td><input class="mp-edit-input" value="${(p.purchase||0).toFixed(2)}" data-idx="${idx}" data-field="purchase" style="text-align:right;" onkeydown="if(event.key==='Enter'){mpSave(${idx});event.preventDefault();}"></td>
+      <td><input class="mp-edit-input" value="${(p.sale||0).toFixed(2)}" data-idx="${idx}" data-field="sale" style="text-align:right;" onkeydown="if(event.key==='Enter'){mpSave(${idx});event.preventDefault();}"></td>
+      <td style="text-align:center;white-space:nowrap;">
+        <button class="mp-save-btn" onclick="mpSave(${idx})">&#10004;</button>
+        <button class="mp-del-btn" onclick="mpDelete(${idx})">&#x2715;</button>
+      </td></tr>`;
+  }).join('');
+}
+
+function mpSave(idx) {
+  const row = document.getElementById('mp-row-'+idx);
+  if(!row) return;
+  row.querySelectorAll('.mp-edit-input').forEach(inp => {
+    const f = inp.dataset.field, v = inp.value.trim();
+    if(f==='name') products[idx].name = v.toUpperCase();
+    else if(f==='purchase') products[idx].purchase = parseFloat(v)||0;
+    else if(f==='sale') products[idx].sale = parseFloat(v)||0;
+  });
+  localStorage.setItem('erp_products', JSON.stringify(products));
+  row.style.background='#b8f0c8';
+  setTimeout(() => { row.style.background=''; }, 800);
+}
+
+function mpDelete(idx) {
+  if(!confirm('Delete "'+products[idx].name+'"?')) return;
+  products.splice(idx,1);
+  localStorage.setItem('erp_products', JSON.stringify(products));
+  renderModifyList(document.getElementById('mp-search').value);
+}
+</script>
+</body>
+</html>
